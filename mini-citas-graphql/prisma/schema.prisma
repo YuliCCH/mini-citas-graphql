@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Usuario {
+  id        Int     @id @default(autoincrement())
+  nombre    String
+  correo    String  @unique
+  telefono  String?
+
+  citas     Cita[]
+}
+
+model Cita {
+  id          Int      @id @default(autoincrement())
+  fecha       DateTime
+  motivo      String
+  estado      String   @default("PENDIENTE")
+
+  usuarioId   Int
+  usuario     Usuario  @relation(fields: [usuarioId], references: [id])
+}
